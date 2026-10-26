@@ -8,7 +8,7 @@ import profilePage from '/assets/profile_page.webp';
 import searchPage from '/assets/search_page.webp';
 import settingsPage from '/assets/settings_page.webp';
 
-export default function PhoneDeck() {
+export default function PhoneDeck({ showGlow = true }) {
   /*
     Desktop & Tablet Deck Data (Preserved 100% unchanged for sm+ screens):
   */
@@ -83,8 +83,10 @@ export default function PhoneDeck() {
 
   return (
     <div className="relative w-full h-full flex items-center justify-center overflow-hidden select-none">
-      {/* Background Soft Glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[450px] sm:w-[580px] h-[450px] sm:h-[580px] bg-gradient-to-tr from-teal-200/30 via-slate-300/20 to-indigo-200/20 rounded-full blur-3xl pointer-events-none" />
+      {/* Background Soft Glow (Desktop only) */}
+      {showGlow && (
+        <div className="hidden lg:block absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[580px] h-[580px] bg-gradient-to-tr from-teal-200/30 via-slate-300/20 to-indigo-200/20 rounded-full blur-3xl pointer-events-none" />
+      )}
 
       {/* ========================================================= */}
       {/* 📱 MOBILE VIEW (< sm): Clean 2-Phone Hero Focus Showcase  */}

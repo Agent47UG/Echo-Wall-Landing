@@ -14,7 +14,7 @@ export default function App() {
       {/* Desktop Full-Bleed 3D Phone Deck Canvas (Desktop Only) */}
       <div className="hidden lg:flex absolute inset-0 w-full h-full items-center justify-end z-10 overflow-hidden">
         <div className="w-[68%] xl:w-[65%] h-full flex items-center justify-center">
-          <PhoneDeck />
+          <PhoneDeck showGlow={true} />
         </div>
       </div>
 
@@ -27,7 +27,7 @@ export default function App() {
 
         {/* Mobile Phone Deck Showcase: Below Text on Mobile */}
         <div className="w-full lg:hidden flex justify-center items-center mt-4 mb-8">
-          <PhoneDeck />
+          <PhoneDeck showGlow={false} />
         </div>
       </main>
     </div>
